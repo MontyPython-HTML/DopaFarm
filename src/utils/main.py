@@ -34,7 +34,7 @@ def ask_short():
 		if video_id:
 			return video_id
 		else:
-			 print("THIS IS NOT A VALID URL")
+			print("THIS IS NOT A VALID URL")
 
 
 def get_short_stats(video_id):
@@ -54,7 +54,7 @@ def get_short_stats(video_id):
 		"views": stats.get("viewCount"),
 		"likes": stats.get("likeCount"),
 		"comments": stats.get("commentCount"),
-		"published": video.get("snippet", {}).get("publishTime"),
+		"published": video.get("snippet", {}).get("publishAt"),
 		"duration": video.get("contentDetails", {}).get("duration"),
 	}
 
