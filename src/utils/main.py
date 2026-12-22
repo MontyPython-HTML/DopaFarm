@@ -49,15 +49,16 @@ def get_short_stats(video_id):
 		raise RuntimeError(data["error"]["message"])
 	items = data.get("items", [])
 	video = items[0]
+	snippet = video.get("snippet", {})
 	stats = video.get("statistics", [])
+	details = video.get("contentDetails", {})
 	return {
-		"title": stats.get("snippet",{}).get("title"),
-		
+		"title": snippet.get("title"),
 		"views": stats.get("viewCount"),
 		"likes": stats.get("likeCount"),
 		"comments": stats.get("commentCount"),
-		"published": video.get("snippet", {}).get("publishAt"),
-		"duration": video.get("contentDetails", {}).get("duration"),
+		"publishAt": snippet.get("publishedAt"),
+		"duration": details.get("duration"),
 	}
 
 
