@@ -9,9 +9,9 @@ from dotenv import load_dotenv
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
 if not API_KEY:
-	raise SystemExit("YO API KEY AINT FOUND CUH, CHECK YO .ENV FILE")
+	raise SystemExit("API KEY IS NOT FOUND. CHECK YOUR .ENV FILE")
 
-stats_url = "https://youtube.googleapis.com/youtube/v3/videos:batchGetStats"
+base_url = "https://youtube.googleapis.com/youtube/v3/videos"
 
 
 def get_video_id(url):
@@ -34,7 +34,7 @@ def ask_short():
 		if video_id:
 			return video_id
 		else:
-			print("THIS AINT A URL KIDDO")
+			 print("THIS IS NOT A VALID URL")
 
 
 def get_short_stats(video_id):
@@ -43,11 +43,25 @@ def get_short_stats(video_id):
 		"id": video_id,
 		"key": API_KEY,
 	}
-	response = requests.get(stats_url, params=params, timeout=10)
-	return response.json()
+	response = requests.get(base_url, params=params, timeout=10)
+	data = response.json()
+	if response.status_code != 200:
+		raise RuntimeError(data["error"]["message"])
+	items = data.get("items", [])
+	video = items[0]
+	stats = video.get("statistics", [])
+	return {
+		"views": stats.get("viewCount"),
+		"likes": stats.get("likeCount"),
+		"comments": stats.get("commentCount"),
+		"published": video.get("snippet", {}).get("publishTime"),
+		"duration": video.get("contentDetails", {}).get("duration"),
+	}
 
 
 if __name__ == "__main__":
 	video_id = ask_short()
 	data = get_short_stats(video_id)
 	print(json.dumps(data, indent=2))
+	if data is None:
+		print("Video not found. It may be private or deleted.")
