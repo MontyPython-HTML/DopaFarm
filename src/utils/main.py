@@ -51,6 +51,8 @@ def get_short_stats(video_id):
 	video = items[0]
 	stats = video.get("statistics", [])
 	return {
+		"title": stats.get("snippet",{}).get("title"),
+		
 		"views": stats.get("viewCount"),
 		"likes": stats.get("likeCount"),
 		"comments": stats.get("commentCount"),
