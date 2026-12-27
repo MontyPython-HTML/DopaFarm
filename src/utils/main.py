@@ -14,7 +14,7 @@ if not API_KEY:
 base_url = "https://youtube.googleapis.com/youtube/v3/videos"
 
 
-def get_video_id(url):
+def get_video_id(url : str) -> str | None:
 	url = url.strip()
 	if not url.startswith(("http://", "https://")):
 		url = "https://" + url
@@ -28,7 +28,7 @@ def get_video_id(url):
 		return
 
 
-def ask_short():
+def ask_short() -> str:
 	while True:
 		video_id = get_video_id(input("Paste a Youtube Shorts URL: "))
 		if video_id:
@@ -37,7 +37,7 @@ def ask_short():
 			print("THIS IS NOT A VALID URL")
 
 
-def get_short_stats(video_id):
+def get_short_stats(video_id: any) -> dict[str,any]:
 	params = {
 		"part": "snippet,statistics,contentDetails",
 		"id": video_id,
