@@ -14,7 +14,7 @@ if not API_KEY:
 base_url = "https://youtube.googleapis.com/youtube/v3/videos"
 
 
-def get_video_id(url : str) -> str | None:
+def get_video_id(url: str) -> str | None:
 	url = url.strip()
 	if not url.startswith(("http://", "https://")):
 		url = "https://" + url
@@ -37,7 +37,7 @@ def ask_short() -> str:
 			print("THIS IS NOT A VALID URL")
 
 
-def get_short_stats(video_id: any) -> dict[str,any]:
+def get_short_stats(video_id: any) -> dict[str, any]:
 	params = {
 		"part": "snippet,statistics,contentDetails",
 		"id": video_id,
@@ -68,4 +68,3 @@ if __name__ == "__main__":
 	print(json.dumps(data, indent=2))
 	if data is None:
 		print("Video not found. It may be private or deleted.")
-		
