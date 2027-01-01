@@ -5,4 +5,3 @@ def test_analytics() -> None:
 	print(json.dumps(data, indent=2))
 	if data is None:
 		print("Video not found. It may be private or deleted.")
-	pass
