@@ -1,4 +1,3 @@
-import json
 import os
 import re
 from urllib.parse import urlparse
@@ -11,7 +10,7 @@ API_KEY = os.getenv("API_KEY")
 if not API_KEY:
 	raise SystemExit("API KEY IS NOT FOUND. CHECK YOUR .ENV FILE")
 
-base_url = "https://youtube.googleapis.com/youtube/v3/videos"
+BASE_URL: str = "https://youtube.googleapis.com/youtube/v3/videos"
 
 
 def get_video_id(url: str) -> str | None:
@@ -43,7 +42,7 @@ def get_short_stats(video_id: any) -> dict[str, any]:
 		"id": video_id,
 		"key": API_KEY,
 	}
-	response = requests.get(base_url, params=params, timeout=10)
+	response = requests.get(BASE_URL, params=params, timeout=10)
 	data = response.json()
 	if response.status_code != 200:
 		raise RuntimeError(data["error"]["message"])
@@ -62,9 +61,3 @@ def get_short_stats(video_id: any) -> dict[str, any]:
 	}
 
 
-if __name__ == "__main__":
-	video_id = ask_short()
-	data = get_short_stats(video_id)
-	print(json.dumps(data, indent=2))
-	if data is None:
-		print("Video not found. It may be private or deleted.")
