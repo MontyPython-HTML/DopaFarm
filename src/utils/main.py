@@ -59,5 +59,3 @@ def get_short_stats(video_id: any) -> dict[str, any]:
 		"publishAt": snippet.get("publishedAt"),
 		"duration": details.get("duration"),
 	}
-
-
