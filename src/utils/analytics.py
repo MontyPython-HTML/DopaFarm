@@ -18,12 +18,6 @@ class VideoData:
 	comments: int | None
 	publishedAt: str
 	duration: str
-	# This is just a small snippet of what you should put for the class I'm not going to tell you how to do your job
-
-
-def get_video_analytics(video: str) -> VideoData | None:
-	# TODO
-	return None
 
 
 load_dotenv()
