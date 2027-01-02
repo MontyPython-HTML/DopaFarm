@@ -9,7 +9,10 @@ authors = [
     { name = "Blaze34535", email = "TODO@example.com" }
 ]
 requires-python = ">=3.14.11"
-dependencies = []
+dependencies = [
+    "dotenv>=0.9.9",
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 dopafarm = "dopafarm:main"

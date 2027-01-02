@@ -6,26 +6,28 @@ from urllib.parse import urlparse
 import requests
 from dotenv import load_dotenv
 
-# The analytics pulling will go here. All the pulling data from youtube (for now) and that kind of fun stuff.
-
 
 @dataclass(frozen=True)
 class VideoData:
-	# TODO: Vijay
 	title: str
-	views: int | None
-	likes: int | None
-	comments: int | None
+	views: int
+	likes: int
+	comments: (
+		int | None
+	)  # I'm not too sure whether this represents the number of comments or all the comments
 	publishedAt: str
 	duration: str
 
 
-load_dotenv()
-API_KEY = os.getenv("API_KEY")
-if not API_KEY:
-	raise SystemExit("API KEY IS NOT FOUND. CHECK YOUR .ENV FILE")
-
 BASE_URL: str = "https://youtube.googleapis.com/youtube/v3/videos"
+API_KEY: str = ""
+
+
+def load_env_variables() -> None:
+	load_dotenv()
+	API_KEY = os.getenv("API_KEY")
+	if not API_KEY:
+		raise SystemExit("API KEY IS NOT FOUND. CHECK YOUR .ENV FILE")
 
 
 def get_video_id(url: str) -> str | None:
@@ -42,16 +44,11 @@ def get_video_id(url: str) -> str | None:
 		return
 
 
-def ask_short() -> str:
-	while True:
-		video_id = get_video_id(input("Paste a Youtube Shorts URL: "))
-		if video_id:
-			return video_id
-		else:
-			print("THIS IS NOT A VALID URL")
+def get_short_stats(video_id: str | None) -> VideoData | RuntimeError:
+	if video_id is None:
+		return RuntimeError()
 
-
-def get_short_stats(video_id: str) -> VideoData | None:
+	load_env_variables()
 	params = {
 		"part": "snippet,statistics,contentDetails",
 		"id": video_id,
@@ -60,12 +57,14 @@ def get_short_stats(video_id: str) -> VideoData | None:
 	response = requests.get(BASE_URL, params=params, timeout=10)
 	data = response.json()
 	if response.status_code != 200:
-		raise RuntimeError(data["error"]["message"])
+		return RuntimeError(data["error"]["message"])
+
 	items = data.get("items", [])
 	video = items[0]
 	snippet = video.get("snippet", {})
 	stats = video.get("statistics", [])
 	details = video.get("contentDetails", {})
+
 	return VideoData(
 		title=snippet.get("title"),
 		views=stats.get("viewCount"),
